@@ -1,0 +1,27 @@
+# Derleme çıktıları
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Gizli bilgiler: asla commit edilmez
+.env
+*.pem
+*.key
+*.p12
+*.jks
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+.sts4-cache/
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db
+
+# Loglar
+*.log
