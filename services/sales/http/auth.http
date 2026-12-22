@@ -1,0 +1,9 @@
+POST http://localhost:8081/api/auth/register
+Content-Type: application/json
+
+{
+  "companyName": "Yıldız Kırtasiye",
+  "fullName": "Ayşe Yıldız",
+  "email": "ayse@yildiz.com",
+  "password": "test12345"
+}
