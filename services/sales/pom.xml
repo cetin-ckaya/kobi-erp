@@ -56,10 +56,15 @@
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
             <version>3.3.0</version>
         </dependency>
-        <!-- Sadece BCrypt için. Tam Spring Security Oturum 3-4'te eklenecek. -->
+        <!-- Spring Security (BCrypt da bunun içinde) -->
         <dependency>
-            <groupId>org.springframework.security</groupId>
-            <artifactId>spring-security-crypto</artifactId>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+        <!-- JWT: RS256 ile token üretme (NimbusJwtEncoder) ve Oturum 4'te doğrulama -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security-oauth2-resource-server</artifactId>
         </dependency>
         <dependency>
             <groupId>org.flywaydb</groupId>

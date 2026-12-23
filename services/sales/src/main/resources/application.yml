@@ -24,3 +24,10 @@ management:
     web:
       exposure:
         include: health,info
+
+security:
+  jwt:
+    issuer: kobi-erp-sales
+    ttl: 15m
+    public-key: ${JWT_PUBLIC_KEY_LOCATION:file:keys/jwt-public.pem}
+    private-key: ${JWT_PRIVATE_KEY_LOCATION:file:keys/jwt-private.pem}
