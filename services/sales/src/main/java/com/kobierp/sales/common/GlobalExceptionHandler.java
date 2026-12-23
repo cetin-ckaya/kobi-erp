@@ -1,6 +1,7 @@
 package com.kobierp.sales.common;
 
 import com.kobierp.sales.identity.exception.EmailAlreadyUsedException;
+import com.kobierp.sales.identity.exception.InvalidCredentialsException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
@@ -18,5 +19,10 @@ public class GlobalExceptionHandler {
     @ExceptionHandler
     public ProblemDetail handleDataIntegrityViolation(DataIntegrityViolationException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatusCode.valueOf(409),"Data integrity violation: the insert or update operation conflicts with existing constraints.");
+    }
+
+    @ExceptionHandler
+    public ProblemDetail handleInvalidCredentials(InvalidCredentialsException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatusCode.valueOf(401),e.getMessage());
     }
 }

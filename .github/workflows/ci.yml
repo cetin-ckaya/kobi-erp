@@ -41,4 +41,11 @@ jobs:
       # Windows'tan commit edilen mvnw çalıştırma iznini kaybedebilir
       - run: chmod +x mvnw
 
+      # JWT anahtar çifti repoda yok (asla commit edilmez); CI her çalışmada geçici bir çift üretir
+      - name: Generate JWT test keys
+        run: |
+          mkdir -p keys
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out keys/jwt-private.pem
+          openssl pkey -in keys/jwt-private.pem -pubout -out keys/jwt-public.pem
+
       - run: ./mvnw -B verify
