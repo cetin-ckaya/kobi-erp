@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: inventory
+
+  datasource:
+    url: ${INVENTORY_DB_URL:jdbc:postgresql://localhost:5434/inventory}
+    username: ${INVENTORY_DB_USER:inventory}
+    password: ${INVENTORY_DB_PASSWORD:inventory}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8082
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+inventory:
+  jwt:
+    issuer: kobi-erp-sales
+    # Sales servisinin açık anahtarı (X.509 PEM), örnek: file:C:/keys/sales-public.pem
+    # Boşsa uygulama açılmaz. "dev" profilinde kullanılmaz (bkz. DevTokenConfig).
+    public-key-location: ${INVENTORY_JWT_PUBLIC_KEY:}
